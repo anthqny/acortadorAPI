@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acortador</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background: #f5f5f5;
+        }
+
+        .box {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            width: 320px;
+
+            text-align: center;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+
+            margin-bottom: 20px;
+
+            font-size: 24px;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            margin-bottom: 12px;
+
+            box-sizing: border-box;
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: black;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        #result {
+
+            margin-top: 15px;
+
+            font-size: 14px;
+
+            word-break: break-all;
+        }
+
+        a {
+
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Acortador de URLs</h1>
+
+        <input
+            type="text"
+            id="urlInput"
+            placeholder="https://example.com"
+        >
+
+        <button onclick="shortenUrl()">
+            Acortar URL
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        async function shortenUrl() {
+
+            const url =
+                document.getElementById("urlInput").value;
+
+            if (!url) return;
+
+            const response = await fetch("/shorten", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    url: url
+                })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerHTML = `
+                <a href="${data.short_url}" target="_blank">
+                    ${data.short_url}
+                </a>
+            `;
+        }
+
+    </script>
+
+</body>
+
+</html>
